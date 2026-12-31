@@ -33,6 +33,18 @@ The original (non-minified) HTML doesn't need to be completely generated before 
 
 Foreign SVG and MathML content is preserved as one region, including comments and embedded code. HTML minification resumes after the region ends. Like browsers, an HTML tag that cannot be in foreign content, such as `<p>` directly in `<svg>`, ends the region. A `plaintext` element consumes all remaining input, including text that looks like an end tag. Preserved content still follows the control-character and line-break rules.
 
+## Command line
+
+Install with `cargo install --path .` from this checkout, then pipe HTML through the minifier:
+
+```sh
+html-minifier < input.html > output.html
+```
+
+The command streams standard input to standard output using the library defaults, including
+embedded JavaScript and CSS minification. Errors go to standard error with a nonzero exit status.
+Output may be partial if the input ends in an incomplete tag.
+
 ## Examples
 
 ```rust
